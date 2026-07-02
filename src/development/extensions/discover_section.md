@@ -63,7 +63,7 @@ You will often notice that Paperback likes to handle things precisely, and to do
 
 Every time you need to provide an ID, it must be a combination of alphanumeric characters (`a-zA-Z0-9`) and the symbols `._-@()[]%?#+=/&:`. If you don't follow this rule, you will get an error:
 
-> Could not convert JSValue: Invalid ID \`[...]\`. IDs must be alphanumeric or only contain \`._-@()[]%?#+=/&:\` symbols
+> Could not convert JSValue: Invalid ID \`[...]\`. IDs must be alphanumeric or only contain \`.\_-@()[]%?#+=/&:\` symbols
 
 Since titles, chapter names, or other user-facing strings can contain characters outside this allowed set (spaces, accents, punctuation like `!`, `'`, `*`, `~`, etc.), you can't always use them as-is for an ID. To safely turn arbitrary text into a valid ID, you can percent-encode it and manually escape the handful of characters that `encodeURIComponent` leaves untouched but that are still disallowed:
 
@@ -117,67 +117,68 @@ Here is the full definition of `DiscoverSectionItem`:
 
 > ```typescript
 > type InfoItem = {
->     symbol: string;
->     text: string;
+>   symbol: string;
+>   text: string;
 > };
 >
 > interface FeaturedCarouselItem {
->     type: 'featuredCarouselItem';
->     mangaId: string;
->     imageUrl: string;
->     title: string;
->     supertitle?: string;
->     summary?: string;
->     infoItems?: [InfoItem] | [InfoItem, InfoItem];
->     metadata?: Metadata;
->     contentRating?: ContentRating;
+>   type: "featuredCarouselItem";
+>   mangaId: string;
+>   imageUrl: string;
+>   title: string;
+>   supertitle?: string;
+>   summary?: string;
+>   infoItems?: [InfoItem] | [InfoItem, InfoItem];
+>   metadata?: Metadata;
+>   contentRating?: ContentRating;
 > }
 >
 > interface SimpleCarouselItem {
->     type: 'simpleCarouselItem';
->     mangaId: string;
->     imageUrl: string;
->     title: string;
->     subtitle?: string;
->     metadata?: Metadata;
->     contentRating?: ContentRating;
+>   type: "simpleCarouselItem";
+>   mangaId: string;
+>   imageUrl: string;
+>   title: string;
+>   subtitle?: string;
+>   metadata?: Metadata;
+>   contentRating?: ContentRating;
 > }
 >
 > interface ProminentCarouselItem {
->     type: 'prominentCarouselItem';
->     mangaId: string;
->     imageUrl: string;
->     title: string;
->     subtitle?: string;
->     metadata?: Metadata;
->     contentRating?: ContentRating;
+>   type: "prominentCarouselItem";
+>   mangaId: string;
+>   imageUrl: string;
+>   title: string;
+>   subtitle?: string;
+>   metadata?: Metadata;
+>   contentRating?: ContentRating;
 > }
 >
 > interface ChapterUpdatesCarouselItem {
->     type: 'chapterUpdatesCarouselItem';
->     mangaId: string;
->     chapterId: string;
->     imageUrl: string;
->     title: string;
->     subtitle?: string;
->     publishDate?: Date;
->     metadata?: Metadata;
->     contentRating?: ContentRating;
+>   type: "chapterUpdatesCarouselItem";
+>   mangaId: string;
+>   chapterId: string;
+>   imageUrl: string;
+>   title: string;
+>   subtitle?: string;
+>   publishDate?: Date;
+>   metadata?: Metadata;
+>   contentRating?: ContentRating;
 > }
 >
 > interface GenresCarouselItem {
->     type: 'genresCarouselItem';
->     searchQuery: SearchQuery<Metadata>;
->     name: string;
->     metadata?: Metadata;
->     contentRating?: ContentRating;
+>   type: "genresCarouselItem";
+>   searchQuery: SearchQuery<Metadata>;
+>   name: string;
+>   metadata?: Metadata;
+>   contentRating?: ContentRating;
 > }
 >
-> type DiscoverSectionItem = FeaturedCarouselItem |
->                            SimpleCarouselItem |
->                            ProminentCarouselItem |
->                            ChapterUpdatesCarouselItem |  
->                            GenresCarouselItem;
+> type DiscoverSectionItem =
+>   | FeaturedCarouselItem
+>   | SimpleCarouselItem
+>   | ProminentCarouselItem
+>   | ChapterUpdatesCarouselItem
+>   | GenresCarouselItem;
 > ```
 
 ### getDiscoverSectionItems: Implementation
@@ -205,11 +206,11 @@ Whatever you do with the result, simple parsing or streamed buffer parsing, plea
 
 ```typescript
 export type Request = {
-    url: string;
-    method: string;
-    headers?: Record<string, string>;
-    body?: ArrayBuffer | object | string;
-    cookies?: Record<string, string>;
+  url: string;
+  method: string;
+  headers?: Record<string, string>;
+  body?: ArrayBuffer | object | string;
+  cookies?: Record<string, string>;
 };
 ```
 
@@ -265,7 +266,7 @@ Then, in `getDiscoverSectionItems`, you can call `fetchJSON` with this type and 
 ```typescript
 async function getDiscoverSectionItems(
   section: DiscoverSection,
-  metadata?: Metadata
+  metadata?: Metadata,
 ): Promise<PagedResults<DiscoverSectionItem>> {
   switch (section.id) {
     case "latest": {

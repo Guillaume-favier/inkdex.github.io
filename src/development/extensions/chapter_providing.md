@@ -32,4 +32,3 @@ Let's look in detail at our function signature :
 ```typescript
 getChapters(sourceManga: SourceManga, sinceDate?: Date): Promise<Chapter[]>;
 ```
-
