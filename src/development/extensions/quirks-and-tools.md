@@ -6,8 +6,8 @@ prev:
   text: "Main.ts"
   link: "/development/extensions/main.ts"
 next:
-  text: "Tooling"
-  link: "/development/tooling"
+  text: "Discover Section"
+  link: "/development/extensions/discover_section"
 ---
 
 # Quirks and Tools

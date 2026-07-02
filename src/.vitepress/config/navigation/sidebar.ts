@@ -49,6 +49,14 @@ export default [
             text: "Quirks and Tools",
             link: "/development/extensions/quirks-and-tools",
           },
+          {
+            text: "Discover Section",
+            link: "/development/extensions/discover_section",
+          },
+          {
+            text: "Chapter Providing",
+            link: "/development/extensions/chapter_providing",
+          },
         ],
       },
       {
